@@ -1,5 +1,7 @@
 # Web Scraping → Clean Excel Report
 
+![Summary sheet](screenshot.png)
+
 Scrapes all 1,000 books from [books.toscrape.com](https://books.toscrape.com) (a public sandbox made for scraping practice) and turns them into a ready-to-use Excel report.
 
 **What it does**

@@ -62,14 +62,16 @@ def write_report(df, path):
             ws.freeze_panes = "A2"
             ws.auto_filter.ref = ws.dimensions
             for col in ws.columns:
-                width = min(max(len(str(c.value or "")) for c in col) + 2, 60)
+                width = min(max(len(str(c.value or "")) for c in col) + 5, 60)  # +5 leaves room for the filter arrow
                 ws.column_dimensions[get_column_letter(col[0].column)].width = width
         ws = xw.book["Summary"]
         chart = BarChart()
-        chart.title, chart.y_axis.title = "Top 10 categories by number of books", "Books"
+        chart.title = "Top 10 categories by number of books"
         chart.add_data(Reference(ws, min_col=2, min_row=1, max_row=11), titles_from_data=True)
         chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=11))
         chart.width, chart.height = 22, 10
+        chart.legend = None
+        chart.x_axis.delete = chart.y_axis.delete = False  # newer Excel hides axes otherwise
         ws.add_chart(chart, "F2")
 
 
